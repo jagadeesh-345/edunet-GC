@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Cart - Fresh Groceries Delivered</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 150px 20px;
+            position: relative;
+        }
+        
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 0 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button.primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .cta-button.secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo h1 a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .search-bar {
+            display: flex;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            border-right: none;
+        }
+        
+        .search-bar button {
+            padding: 10px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-item {
+            text-decoration: none;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .cart-count {
+            background: #e53935;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .categories {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .categories h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        
+        .categories h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #4CAF50;
+            margin: 20px auto;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .category-card h3 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Featured Products Section */
+        .featured-products {
+            padding: 60px 20px;
+            background: #f9f9f9;
+        }
+        
+        .featured-products h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        
+        .featured-products h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #4CAF50;
+            margin: 20px auto;
+        }
+        
+        .products-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .products-slider .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .products-slider .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .products-slider .product-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .products-slider .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .products-slider .organic-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #4CAF50;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .products-slider .product-info {
+            padding: 15px;
+        }
+        
+        .products-slider .product-info h3 {
+            margin: 0 0 8px 0;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .products-slider .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .products-slider .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        .products-slider .original-price {
+            text-decoration: line-through;
+            color: #999;
+            margin-right: 8px;
+        }
+        
+        .products-slider .add-to-cart {
+            width: 100%;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        
+        .products-slider .add-to-cart:hover {
+            background: #45a049;
+        }
+        
+        /* Why Choose Us Section */
+        .why-choose-us {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .why-choose-us h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+        
+        .why-choose-us h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #4CAF50;
+            margin: 20px auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 20px;
+            background: #f9f9f9;
+        }
+        
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+        
+        .testimonials h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #4CAF50;
+            margin: 20px auto;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-content {
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-content p {
+            font-style: italic;
+            color: #666;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .testimonial-author h4 {
+            color: #333;
+            margin: 0;
+        }
+        
+        .testimonial-author span {
+            color: #4CAF50;
+            font-size: 0.9rem;
+        }
+        
+        /* Newsletter Section */
+        .newsletter {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .newsletter-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .newsletter p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            padding: 15px 30px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background: #555;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <div class="logo">
+                        <h1><a href="/">Green Cart</a></h1>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search for products...">
+                        <button id="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="nav-links">
+                        <a href="/" class="nav-item"><i class="fas fa-home"></i> Home</a>
+                        <a href="/shop" class="nav-item"><i class="fas fa-shopping-basket"></i> Shop</a>
+                        <div id="user-menu-container">
+                            <!-- User menu will be dynamically inserted here -->
+                        </div>
+                        <a href="/cart" class="nav-item cart-icon">
+                            <i class="fas fa-shopping-cart"></i> Cart
+                            <span id="cart-count" class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Fresh Groceries Delivered to Your Doorstep</h2>
+            <p>Shop from a wide range of fresh fruits, vegetables, and daily essentials</p>
+            <div class="cta-buttons">
+                <a href="/shop" class="cta-button primary">Shop Now</a>
+                <a href="/register" id="signup-button" class="cta-button secondary">Sign Up</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2>Shop by Category</h2>
+        <div class="category-grid">
+            <a href="/shop?category=fruits" class="category-card">
+                <img src="/images/Fresh Oranges.webp" alt="Fruits">
+                <h3>Fruits</h3>
+            </a>
+            <a href="/shop?category=vegetables" class="category-card">
+                <img src="/images/carrot.webp" alt="Vegetables">
+                <h3>Vegetables</h3>
+            </a>
+            <a href="/shop?category=dairy" class="category-card">
+                <img src="/images/Cheese.webp" alt="Dairy">
+                <h3>Dairy</h3>
+            </a>
+            <a href="/shop?category=bakery" class="category-card">
+                <img src="/images/Croissants.webp" alt="Bakery">
+                <h3>Bakery</h3>
+            </a>
+            <a href="/shop?category=meat" class="category-card">
+                <img src="/images/Grass-fed Ground Beef.jpg" alt="Meat">
+                <h3>Meat</h3>
+            </a>
+            <a href="/shop?category=snacks" class="category-card">
+                <img src="/images/dark chocolate.jpg" alt="Snacks">
+                <h3>Snacks</h3>
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div class="products-slider" id="featured-products">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2>Why Choose Green Cart?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your groceries delivered within 2 hours of ordering</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Fresh & Organic</h3>
+                    <p>All our products are fresh, organic, and carefully selected</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Quality Guarantee</h3>
+                    <p>100% quality guarantee on all our products</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Secure Payment</h3>
+                    <p>Multiple secure payment options available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Amazing service! Fresh vegetables delivered right to my doorstep. Highly recommended!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/50" alt="Customer">
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <span>Regular Customer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The quality of fruits is outstanding. Best grocery delivery service I've ever used!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/50" alt="Customer">
+                        <div>
+                            <h4>Mike Chen</h4>
+                            <span>Happy Customer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Fast delivery and excellent customer service. Will definitely order again!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/50" alt="Customer">
+                        <div>
+                            <h4>Emily Davis</h4>
+                            <span>Loyal Customer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter for exclusive offers and updates</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const searchBtn = document.getElementById('search-btn');
+            
+            if (searchInput && searchBtn) {
+                const handleSearch = () => {
+                    const searchTerm = searchInput.value.trim();
+                    if (searchTerm) {
+                        window.location.href = '/shop?search=' + encodeURIComponent(searchTerm);
+                    }
+                };
+                
+                searchBtn.addEventListener('click', handleSearch);
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        handleSearch();
+                    }
+                });
+            }
+            
+            // Load featured products
+            loadFeaturedProducts();
+            
+            checkAuthStatus();
+        });
+        
+        // Load featured products
+        function loadFeaturedProducts() {
+            const featuredContainer = document.getElementById('featured-products');
+            if (!featuredContainer) return;
+            
+            fetch('/api/products?limit=6')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.data.length > 0) {
+                        displayFeaturedProducts(data.data);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading featured products:', error);
+                });
+        }
+        
+        // Display featured products
+        function displayFeaturedProducts(products) {
+            const featuredContainer = document.getElementById('featured-products');
+            if (!featuredContainer) return;
+            
+            featuredContainer.innerHTML = '';
+            
+            products.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product-card';
+                
+                productElement.innerHTML = `
+                    <div class="product-image">
+                        <img src="/images/${product.image}" alt="${product.name}" onerror="this.src='/images/apple.jpg'">
+                        ${product.name.toLowerCase().includes('organic') ? '<span class="organic-label">Organic</span>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">
+                            ${product.sale_price ? `<span class="original-price">₹${(product.price / 100).toFixed(2)}</span>` : ''}
+                            ₹${((product.sale_price || product.price) / 100).toFixed(2)}
+                        </div>
+                        <button class="add-to-cart" data-product-id="${product._id}">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                
+                featuredContainer.appendChild(productElement);
+            });
+            
+            // Setup add to cart buttons
+            setupFeaturedAddToCartButtons();
+        }
+        
+        // Setup add to cart buttons for featured products
+        function setupFeaturedAddToCartButtons() {
+            const addToCartButtons = document.querySelectorAll('#featured-products .add-to-cart');
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product-id');
+                    
+                    if (!productId || productId === 'null') {
+                        alert('Invalid product ID');
+                        return;
+                    }
+                    
+                    // Show loading state
+                    const originalText = this.innerHTML;
+                    this.disabled = true;
+                    this.innerHTML = 'Adding...';
+                    
+                    // Fetch product details
+                    fetch(`/api/products/${productId}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            // Reset button state
+                            this.disabled = false;
+                            this.innerHTML = originalText;
+                            
+                            if (data.success) {
+                                // Add product to cart
+                                addToCart(data.data);
+                                alert(`${data.data.name} added to cart`);
+                            } else {
+                                alert('Failed to add product to cart');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error adding to cart:', error);
+                            
+                            // Reset button state
+                            this.disabled = false;
+                            this.innerHTML = originalText;
+                            
+                            alert('An error occurred while adding to cart');
+                        });
+                });
+            });
+        }
+        
+        // Add to cart function
+        function addToCart(product) {
+            // Get current cart
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Check if product already in cart
+            const existingProductIndex = cart.findIndex(item => item.product._id === product._id);
+            
+            if (existingProductIndex !== -1) {
+                // Increment quantity if product already in cart
+                cart[existingProductIndex].quantity += 1;
+            } else {
+                // Add new product to cart
+                cart.push({
+                    product: {
+                        _id: product._id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image
+                    },
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+            
+            // Save cart to local storage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update cart count
+            updateCartCount();
+        }
+        
+        // Update cart count
+        function updateCartCount() {
+            const cartCountElement = document.getElementById('cart-count');
+            if (!cartCountElement) return;
+            
+            // Get cart from local storage
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Calculate total quantity
+            const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            // Update cart count
+            cartCountElement.textContent = totalQuantity;
+            
+            // Show/hide cart count
+            if (totalQuantity > 0) {
+                cartCountElement.style.display = 'inline-flex';
+            } else {
+                cartCountElement.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
